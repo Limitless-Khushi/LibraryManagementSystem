@@ -26,5 +26,4 @@ An enterprise-grade full-stack Library Management Portal developed on the cuttin
 
 ### Core Team & Contributors
 * **Lead Developer / Architect:** K Khushi Tiwari
-* **Project Collaborator:** Aniket Pandey
 * **Supervised By:** CodTech IT Solutions Evaluation Team
