@@ -1,0 +1,36 @@
+﻿@model LibraryManagementSystem.Models.BorrowerLog
+@{
+    ViewData["Title"] = "Initialize Asset Dispatch Routine";
+}
+
+<div class="container mt-5">
+    <div class="card bg-dark text-white shadow-lg border-secondary mx-auto" style="max-width: 600px;">
+        <div class="card-header bg-info text-dark py-3 fw-bold"><h4>🎫 Initialize Client Distribution Token</h4></div>
+        <div class="card-body p-4">
+            <form asp-action="IssueBook" method="post">
+                <div class="mb-3">
+                    <label asp-for="BorrowerName" class="form-label text-info fw-bold">Borrower User Profile Name</label>
+                    <input asp-for="BorrowerName" class="form-control bg-secondary text-white border-0" required />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label text-info fw-bold">Client Communication Email Address</label>
+                    <input asp-for="Email" type="email" class="form-control bg-secondary text-white border-0" required />
+                </div>
+                <div class="mb-4">
+                    <label asp-for="BookId" class="form-label text-info fw-bold">Target Book Deployment Node</label>
+                    <select asp-for="BookId" class="form-select bg-secondary text-white border-0" required>
+                        <option value="">-- Choose active inventory element reference --</option>
+                        @foreach (var b in ViewBag.AvailableBooks as List<LibraryManagementSystem.Models.Book>)
+                        {
+                            <option value="@b.Id">@b.Title (By @b.Author) [Balance: @b.TotalCopies units]</option>
+                        }
+                    </select>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-outline-secondary px-4">Cancel</a>
+                    <button type="submit" class="btn btn-info text-dark fw-bold px-5">Discharge Asset Token</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

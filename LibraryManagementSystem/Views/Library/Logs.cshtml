@@ -1,0 +1,63 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.BorrowerLog>
+@{
+    ViewData["Title"] = "Distribution Audit Logging Stream";
+}
+
+<div class="container-fluid py-4 bg-dark text-white rounded shadow min-vh-100">
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-secondary pb-3">
+        <div>
+            <h1 class="text-info fw-bold m-0">📋 Distribution Ledger Records</h1>
+            <p class="text-muted m-0">Active transactional token paths verification lists.</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-info fw-bold">🔙 Return to Vault Catalog</a>
+    </div>
+
+    <div class="table-responsive rounded shadow-lg">
+        <table class="table table-dark table-hover align-middle m-0">
+            <thead class="table-info text-dark font-monospace fw-bold">
+                <tr>
+                    <th class="p-3">Borrower Session Identity</th>
+                    <th>Client Email Routing</th>
+                    <th>Mapped Book Asset File</th>
+                    <th>Dispatch Time Stamp</th>
+                    <th>Clearance Date Time</th>
+                    <th class="text-center">Terminal Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var log in Model)
+                {
+                    <tr>
+                        <td class="p-3 fw-bold text-light">👤 @log.BorrowerName</td>
+                        <td class="text-muted">@log.Email</td>
+                        <td class="text-info">@log.BorrowedBook?.Title</td>
+                        <td class="small font-monospace">@log.BorrowDate.ToString("g")</td>
+                        <td class="small font-monospace">
+                            @if (log.ReturnDate.HasValue)
+                            {
+                                <span class="text-success">✔ Clear (@log.ReturnDate.Value.ToString("g"))</span>
+                            }
+                            else
+                            {
+
+                                <span class="text-danger animate-pulse">❌ Outstanding Balance Held</span>
+                            }
+                        </td>
+                        <td class="text-center">
+                            @if (!log.ReturnDate.HasValue)
+                            {
+                                <form asp-action="ReturnBook" asp-route-id="@log.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-success fw-bold px-3">⚡ Process Asset Return</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <button class="btn btn-sm btn-secondary disabled opacity-25">Purged Record</button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

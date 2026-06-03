@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CodTech Library Core</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <style>
+            body {
+                background-color: #121212;
+                color: #e0e0e0;
+            }
+
+            .animate-pulse {
+                animation: pulse 2s infinite;
+            }
+            /* CHANGED: Double @@ tells Razor to ignore the C# compiler context */
+            @@keyframes pulse {
+                0% {
+                    opacity: 0.6;
+                }
+
+                50% {
+                    opacity: 1;
+                }
+
+                100% {
+                    opacity: 0.6;
+                }
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark bg-black border-bottom border-secondary mb-3 py-3 shadow">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand text-warning fw-bold fs-4" asp-controller="Library" asp-action="Index">🏛️ CODTECH LIBRARY SYSTEMS</a>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item"><a class="nav-link text-info fw-bold" asp-controller="Library" asp-action="Index">Vault Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link text-muted" asp-controller="Library" asp-action="Logs">Distribution Records</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container-fluid px-4 pb-5 mb-5">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer border-top border-secondary bg-black text-muted py-3 fixed-bottom text-center">
+        <div class="container">
+            &copy; 2026 - CodTech .Net Full-Stack Integration - Infrastructure Maintained by <strong>K Khushi Tiwari</strong>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
